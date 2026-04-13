@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa món ăn</title>
+</head>
+<body>
+<h2>Sửa món ăn</h2>
+
+<form th:action="@{/merchant/dish/edit}" th:object="${dish}" method="post">
+
+    <label>Tên món:</label>
+    <input type="text" th:field="*{name}"><br><br>
+
+    <label>Nhóm món ăn:</label>
+    <select th:field="*{category}">
+        <option th:each="cat : ${categories}"
+                th:value="${cat}"
+                th:text="${cat}">
+        </option>
+    </select><br><br>
+
+    <button type="submit">Cập nhật</button>
+    <p th:text="${message}" style="color: green;"></p>
+</form>
+</body>
+</html>
